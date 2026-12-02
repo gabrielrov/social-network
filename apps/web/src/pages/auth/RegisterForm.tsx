@@ -1,4 +1,3 @@
-import brandIconDay from '@/assets/brand/brandIconDay.svg'
 import { FormButton } from '@/pages/auth/FormButton'
 import { FormInput } from '@/pages/auth/FormInput'
 import React, { useState } from 'react'
@@ -9,6 +8,7 @@ import { RegisterFormError } from '@/feats/auth/types'
 import { registerUser } from '@/feats/user/api/registerUser'
 import { getUser } from '@/feats/user/api/getUser'
 import { loginUser } from '@/feats/auth/utils/login'
+import { useDocumentTitle } from '@/utils/hooks/useDocumentTitle'
 
 export function RegisterForm() {
   const [errors, setErrors] = useState<RegisterFormError[]>([])
@@ -64,9 +64,10 @@ export function RegisterForm() {
     }
   }
 
+  useDocumentTitle('Register')
+
   return (
     <div>
-      <title>Register</title>
       <form onSubmit={handleSubmit}>
         <div className="flex flex-col gap-4 text-sm">
           <FormInput

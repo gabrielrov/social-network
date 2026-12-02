@@ -9,6 +9,7 @@ import { getUser } from '@/feats/user/api/getUser'
 import { loginUser } from '@/feats/auth/utils/login'
 import { getLoginErrorMsg } from '@/feats/auth/utils/getErrorMsg'
 import { ApiError } from '@/errors'
+import { useDocumentTitle } from '@/utils/hooks/useDocumentTitle'
 
 export function LoginForm() {
   const [errors, setErrors] = useState<LoginFormError[]>([])
@@ -65,9 +66,10 @@ export function LoginForm() {
     }
   }
 
+  useDocumentTitle('Login')
+
   return (
     <div>
-      <title>Login</title>
       <form onSubmit={handleSubmit}>
         <div className="flex flex-col gap-4 text-sm">
           <FormInput
